@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviseMap — Unlimited YouTube to Stylish Diagram PDF Notes</title>
+  <meta name="description" content="Turn any YouTube lecture into stylish, easy-to-remember English PDF study notes with visual diagrams, memory hooks, formulas, and practice quizzes for Banking & all subjects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="emerald" data-layout="two-col">
+  <!-- Top Emerald Status Banner (ReviseMap Style) -->
+  <div class="top-banner no-print" id="topBanner">
+    <div class="top-banner-inner">
+      <span class="banner-pill">✨ Unlimited Free</span>
+      <span class="banner-text">
+        <strong>YouTube ➔ Stylish Diagram PDF</strong> · English &amp; Banking Exam Ready · Visual Mindmaps &amp; Memory Hooks
+      </span>
+      <button type="button" class="banner-cta" id="bannerKeyBtn">
+        <span id="bannerKeyLabel">🔑 Setup Gemini Key</span> →
+      </button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop no-print" id="sidebarBackdrop"></div>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar no-print" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-header">
+        <a href="#" class="brand-lockup" id="brandHomeBtn" title="New revision note">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M8 7h8M8 11h6"></path>
+            </svg>
+          </span>
+          <span class="brand-name">revisemap</span>
+        </a>
+        <div class="sidebar-header-actions">
+          <button type="button" class="icon-btn" id="toggleSearchBtn" title="Search saved notes" aria-label="Search saved notes">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="collapseSidebarBtn" title="Collapse sidebar" aria-label="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Box (toggled) -->
+      <div class="sidebar-search hidden" id="sidebarSearchWrap">
+        <input type="text" id="sidebarSearchInput" placeholder="Search saved handbooks..." autocomplete="off" />
+      </div>
+
+      <!-- Primary Sidebar Controls -->
+      <div class="sidebar-controls">
+        <button type="button" class="new-task-btn" id="newTaskBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New task</span>
+        </button>
+
+        <div class="sidebar-select-row">
+          <span class="sidebar-select-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            Subject
+          </span>
+          <select id="sidebarSubjectSelect" class="pill-select" aria-label="Default Subject">
+            <option value="auto">Auto-Detect</option>
+            <option value="banking-awareness">Banking &amp; RBI</option>
+            <option value="quant">Quant Aptitude</option>
+            <option value="reasoning">Reasoning</option>
+            <option value="english">English Grammar</option>
+            <option value="computer">Computer GK</option>
+            <option value="general">Any Subject</option>
+          </select>
+        </div>
+
+        <div class="sidebar-select-row">
+          <span class="sidebar-select-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6"></path>
+              <path d="m4 14 6-6 2-3"></path>
+              <path d="M2 5h12"></path>
+              <path d="M7 2h1"></path>
+              <path d="m22 22-5-10-5 10"></path>
+              <path d="M14 18h6"></path>
+            </svg>
+            Language
+          </span>
+          <select id="sidebarLanguageSelect" class="pill-select" aria-label="Output Language">
+            <option value="English">English (Easy)</option>
+            <option value="Hinglish">Hinglish Mix</option>
+            <option value="Hindi">Hindi (हिन्दी)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Projects / Playlist Batch -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Projects</span>
+          <button type="button" class="icon-btn sm" id="openBatchModalBtnPlus" title="Batch Playlist Summarizer">+</button>
+        </div>
+        <button type="button" class="sidebar-item" id="openBatchModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            <line x1="12" y1="11" x2="12" y2="17"></line>
+            <line x1="9" y1="14" x2="15" y2="14"></line>
+          </svg>
+          <span>Batch Study Pack</span>
+        </button>
+      </div>
+
+      <!-- Tasks / Saved Handbooks -->
+      <div class="sidebar-section tasks-section">
+        <div class="sidebar-section-header">
+          <span>Tasks</span>
+          <span class="task-count-badge" id="taskCountBadge">0</span>
+        </div>
+        <div class="task-list" id="taskList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <button type="button" class="footer-link-btn" id="openGuideBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div class="footer-link-text">
+            <strong>How It Works</strong>
+            <span>YouTube, Diagrams &amp; PDF</span>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+
+        <button type="button" class="footer-link-btn" id="openSettingsBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <div class="footer-link-text">
+            <strong>Gemini API &amp; PDF</strong>
+            <span id="sidebarApiStatus">Key required</span>
+          </div>
+          <span class="chevron">›</span>
+        </button>
+
+        <div class="user-card">
+          <div class="user-avatar">AP</div>
+          <div class="user-meta">
+            <div class="user-name">Study Workspace</div>
+            <div class="user-sub">Unlimited PDF Generator</div>
+          </div>
+          <button type="button" class="icon-btn" id="openPrefsBtn" title="Settings & Preferences" aria-label="Settings and Preferences">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Top Workspace Header -->
+      <header class="workspace-header no-print">
+        <div class="header-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Open sidebar" aria-label="Open sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <!-- Model Selector Dropdown -->
+          <div class="model-dropdown-wrap" id="modelDropdownWrap">
+            <button type="button" class="model-selector-btn" id="modelSelectorBtn" aria-expanded="false">
+              <span class="sparkle">✨</span>
+              <span id="selectedModelLabel">RVM MARK2</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <div class="model-dropdown-menu hidden" id="modelDropdownMenu">
+              <button type="button" class="model-option" data-model="gemini-3.5-flash-lite" data-label="RVM MARK1">
+                <div class="model-option-top">
+                  <strong>⚡ RVM MARK1</strong>
+                  <span class="model-tag">Ultra Fast</span>
+                </div>
+                <p>Quick revision notes, formulas &amp; concise diagrams in seconds.</p>
+              </button>
+              <button type="button" class="model-option active" data-model="gemini-3.5-flash" data-label="RVM MARK2">
+                <div class="model-option-top">
+                  <strong>✨ RVM MARK2</strong>
+                  <span class="model-tag recommended">Recommended</span>
+                </div>
+                <p>Deep coverage, stylish visual diagrams, memory tricks &amp; worked examples.</p>
+              </button>
+              <button type="button" class="model-option" data-model="gemini-3.1-pro-preview" data-label="RVM PRO">
+                <div class="model-option-top">
+                  <strong>🧠 RVM PRO</strong>
+                  <span class="model-tag">Exam Mastery</span>
+                </div>
+                <p>Maximum depth for tough Quant, Puzzles, RBI Circulars &amp; long marathons.</p>
+              </button>
+              <button type="button" class="model-option" data-model="gemini-4-hydrogen" data-label="RVM HYDROGEN">
+                <div class="model-option-top">
+                  <strong>💎 RVM HYDROGEN</strong>
+                  <span class="model-tag">Next-Gen</span>
+                </div>
+                <p>Highest reasoning power for complex lectures and multi-concept synthesis.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="export-controls hidden" id="headerExportControls">
+            <div class="segmented-control" title="PDF Page Layout">
+              <button type="button" class="seg-btn active" data-layout="two-col" id="layoutTwoColBtn">2-Col Book</button>
+              <button type="button" class="seg-btn" data-layout="one-col" id="layoutOneColBtn">1-Col</button>
+            </div>
+            <select id="themeSelect" class="theme-select" title="PDF Color Theme" aria-label="PDF Color Theme">
+              <option value="emerald">Emerald</option>
+              <option value="navy">Banking Navy</option>
+              <option value="amber">Warm Paper</option>
+              <option value="slate">Minimal Ink</option>
+            </select>
+            <button type="button" class="btn-outline" id="printPdfBtn" title="Vector A4 Print / Save as PDF">
+              🖨️ Vector A4 PDF
+            </button>
+            <button type="button" class="btn-primary-emerald" id="downloadPdfBtn" title="Direct Download .pdf file">
+              ⬇️ Download PDF
+            </button>
+          </div>
+
+          <button type="button" class="header-key-btn" id="headerKeyBtn">
+            <span class="status-dot" id="headerKeyDot"></span>
+            <span id="headerKeyText">API Key</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Workspace Body -->
+      <div class="workspace-scroll" id="workspaceScroll">
+        <!-- Empty State Hero -->
+        <section class="hero-empty" id="heroEmpty">
+          <h1 class="hero-title">Start making notes <span class="rocket">🚀</span></h1>
+          <p class="hero-subtitle">
+            Paste any <strong>YouTube Video Link</strong> below to generate stylish, easy-to-remember
+            <strong>English Class Notes PDF</strong> with visual diagrams, memory tricks &amp; banking exam shortcuts!
+          </p>
+
+          <button type="button" class="hero-feature-pill" id="howToPillBtn">
+            <span class="yt-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+              Paste YouTube Link
+            </span>
+            <span class="arrow">➔</span>
+            <span class="pdf-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Diagram Notes PDF
+            </span>
+          </button>
+
+          <!-- Onboarding Popover Card (shown on pill click) -->
+          <div class="onboarding-card hidden" id="onboardingCard">
+            <div class="onboarding-head">
+              <strong>How to Get Stylish Diagram Notes</strong>
+              <button type="button" class="icon-btn sm" id="closeOnboardingBtn">✕</button>
+            </div>
+            <ol class="onboarding-steps">
+              <li>Paste any YouTube lecture URL (or type a topic / paste transcript).</li>
+              <li>Pick a Banking or General subject mode for tailored diagrams &amp; tricks.</li>
+              <li>Click Send to get an interactive Handbook + 1-Click Printable A4 PDF!</li>
+            </ol>
+            <div class="onboarding-actions">
+              <button type="button" class="btn-sample" id="trySampleBtn">⚡ Try Sample Video Link</button>
+              <button type="button" class="btn-got-it" id="gotItBtn">Got it 👍</button>
+            </div>
+          </div>
+
+          <!-- Banking & Subject Quick-Start Chips -->
+          <div class="subject-chips-wrap">
+            <span class="chips-label">Subject Mode:</span>
+            <div class="subject-chips" id="subjectChips">
+              <button type="button" class="chip active" data-subject="auto">✨ Auto-Detect</button>
+              <button type="button" class="chip" data-subject="banking-awareness">🏦 Banking &amp; RBI</button>
+              <button type="button" class="chip" data-subject="quant">🧮 Quant Tricks</button>
+              <button type="button" class="chip" data-subject="reasoning">🧩 Reasoning &amp; Puzzles</button>
+              <button type="button" class="chip" data-subject="english">📘 English &amp; Grammar</button>
+              <button type="button" class="chip" data-subject="computer">💻 Computer GK</button>
+              <button type="button" class="chip" data-subject="general">📚 Any Subject</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Loading / Progress State -->
+        <section class="generation-loader hidden no-print" id="generationLoader">
+          <div class="loader-card">
+            <div class="loader-spinner"></div>
+            <h2 id="loaderTitle">Watching lecture &amp; crafting visual notes...</h2>
+            <p id="loaderSubtitle">Extracting concepts, building flowcharts, memory hooks, formulas, and exam examples.</p>
+            <div class="loader-steps" id="loaderSteps">
+              <div class="l-step active" data-step="1">1. Analyzing video / study input</div>
+              <div class="l-step" data-step="2">2. Structuring English handbook &amp; memory hooks</div>
+              <div class="l-step" data-step="3">3. Rendering SVG diagrams &amp; A4 PDF layout</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Generated Handbook Workspace -->
+        <section class="handbook-workspace hidden" id="handbookWorkspace">
+          <!-- Workspace Navigation Tabs (Hidden in Print) -->
+          <div class="workspace-tabs-bar no-print">
+            <div class="tabs-group" role="tablist">
+              <button type="button" class="ws-tab active" data-tab="notes">📖 Study Handbook</button>
+              <button type="button" class="ws-tab" data-tab="diagrams">🗺️ Visual Diagrams</button>
+              <button type="button" class="ws-tab" data-tab="cheatsheet">⚡ Cheat Sheet</button>
+              <button type="button" class="ws-tab" data-tab="quiz">📝 Exam Quiz</button>
+              <button type="button" class="ws-tab" data-tab="chat">💬 Ask AI Doubt</button>
+            </div>
+            <div class="tab-actions">
+              <button type="button" class="mini-action-btn" id="downloadHtmlBtn" title="Download standalone HTML notes">🌐 Save HTML</button>
+              <button type="button" class="mini-action-btn" id="copyMarkdownBtn" title="Copy notes text">📋 Copy Notes</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: Full Stylish A4 Handbook (ALSO the Print Area) -->
+          <div class="tab-panel active" id="panel-notes">
+            <article class="a4-handbook" id="a4HandbookRoot">
+              <!-- Rendered dynamically by app.js + diagrams.js -->
+            </article>
+          </div>
+
+          <!-- TAB 2: Visual Diagrams Gallery -->
+          <div class="tab-panel no-print" id="panel-diagrams">
+            <div class="diagrams-gallery" id="diagramsGallery">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB 3: Quick Revision Cheat Sheet -->
+          <div class="tab-panel no-print" id="panel-cheatsheet">
+            <div class="cheatsheet-view" id="cheatsheetView">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB 4: Interactive Practice Quiz -->
+          <div class="tab-panel no-print" id="panel-quiz">
+            <div class="quiz-view" id="quizView">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- TAB 5: Interactive Follow-Up Doubt Chat -->
+          <div class="tab-panel no-print" id="panel-chat">
+            <div class="doubt-chat-view">
+              <div class="doubt-messages" id="doubtMessages">
+                <div class="doubt-msg assistant">
+                  <div class="doubt-bubble">
+                    Ask any follow-up question about this lecture! For example: <em>"Explain the trick with another numerical example"</em> or <em>"Give me 5 memory mnemonics for these RBI terms"</em>.
+                  </div>
+                </div>
+              </div>
+              <form class="doubt-form" id="doubtForm">
+                <input type="text" id="doubtInput" placeholder="Ask a follow-up doubt on these notes..." autocomplete="off" />
+                <button type="submit" class="btn-primary-emerald" id="doubtSendBtn">Ask AI</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Floating Input Composer (ReviseMap Signature Card) -->
+      <div class="composer-dock no-print" id="composerDock">
+        <div class="composer-card" id="composerCard">
+          <!-- Attached study image previews -->
+          <div class="attachment-strip hidden" id="attachmentStrip"></div>
+
+          <textarea
+            id="promptInput"
+            rows="2"
+            placeholder="Paste a YouTube video link (or topic / notes) — or attach up to 4 study images"
+          ></textarea>
+
+          <div class="composer-toolbar">
+            <div class="composer-left">
+              <input type="file" id="imageFileInput" accept="image/*" multiple class="hidden" />
+              <button type="button" class="composer-circle-btn" id="addImageBtn" title="Add study images (max 4)" aria-label="Add study images">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <span class="active-subject-badge" id="activeSubjectBadge">✨ Auto-Detect</span>
+            </div>
+
+            <div class="composer-right">
+              <select id="composerLanguageSelect" class="composer-lang-pill" aria-label="Notes language">
+                <option value="English">🌐 English (Easy)</option>
+                <option value="Hinglish">🌐 Hinglish Mix</option>
+                <option value="Hindi">🌐 Hindi (हिन्दी)</option>
+              </select>
+
+              <button type="button" class="composer-circle-btn" id="voiceInputBtn" title="Voice input" aria-label="Voice input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" y1="19" x2="12" y2="23"></line>
+                  <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+              </button>
+
+              <button type="button" class="send-btn" id="sendBtn" disabled title="Generate Stylish PDF Notes" aria-label="Generate Notes">
+                <svg class="icon-wave" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="4" y1="10" x2="4" y2="14"></line>
+                  <line x1="8" y1="7" x2="8" y2="17"></line>
+                  <line x1="12" y1="4" x2="12" y2="20"></line>
+                  <line x1="16" y1="7" x2="16" y2="17"></line>
+                  <line x1="20" y1="10" x2="20" y2="14"></line>
+                </svg>
+                <svg class="icon-arrow hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="composer-disclaimer">
+          Unlimited Revision PDFs powered by your Gemini API Key (stored locally in your browser only). Verify key exam facts before test day.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL 1: API Key & Settings Modal -->
+  <div class="modal-overlay hidden no-print" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">⚙️ Gemini API Key &amp; Preferences</h2>
+        <button type="button" class="icon-btn" data-close-modal="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="security-note">
+          <strong>🔒 Stored Locally Only:</strong> Your Gemini API key is saved only in your browser's <code>localStorage</code> and sent directly to Google's Gemini API. It is never uploaded to any third-party server.
+        </div>
+
+        <label class="field-label" for="apiKeyInput">Google Gemini API Key</label>
+        <div class="key-input-row">
+          <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key (e.g. AQ... or AIza...)" autocomplete="off" />
+          <button type="button" class="btn-outline" id="toggleKeyVisibilityBtn">Show</button>
+        </div>
+
+        <div class="key-test-row">
+          <button type="button" class="btn-outline" id="testApiKeyBtn">🔌 Test Connection</button>
+          <span class="key-test-status" id="keyTestStatus"></span>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="prefs-grid">
+          <div>
+            <label class="field-label" for="prefDefaultLayout">Default PDF Layout</label>
+            <select id="prefDefaultLayout" class="modal-select">
+              <option value="two-col">2-Column Book Style (ReviseMap)</option>
+              <option value="one-col">1-Column Spacious Study Guide</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="prefDefaultTheme">Default Color Theme</label>
+            <select id="prefDefaultTheme" class="modal-select">
+              <option value="emerald">Emerald Classic</option>
+              <option value="navy">Banking Royal Navy</option>
+              <option value="amber">Warm Paper Ink</option>
+              <option value="slate">Minimal Black &amp; White</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="danger-zone">
+          <button type="button" class="btn-danger-outline" id="clearHistoryBtn">🗑️ Clear Saved Note History</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" data-close-modal="settingsModal">Cancel</button>
+        <button type="button" class="btn-primary-emerald" id="saveSettingsBtn">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Batch Study Pack (Multiple Links / Playlist Topics) -->
+  <div class="modal-overlay hidden no-print" id="batchModal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="batchModalTitle">📚 Batch Study Pack / Multi-Video PDF</h2>
+        <button type="button" class="icon-btn" data-close-modal="batchModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Paste up to <strong>4 YouTube links</strong> (or topics) from a playlist/chapter — one per line — to merge them into one unified master revision PDF with a combined concept diagram!
+        </p>
+        <label class="field-label" for="batchTitleInput">Pack Title (Optional)</label>
+        <input type="text" id="batchTitleInput" class="modal-input" placeholder="e.g., RBI Monetary Policy &amp; Banking Ratios Complete Pack" />
+
+        <label class="field-label" for="batchLinksInput">YouTube Video Links (one per line)</label>
+        <textarea id="batchLinksInput" class="modal-textarea" rows="5" placeholder="https://www.youtube.com/watch?v=...&#10;https://www.youtube.com/watch?v=..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" data-close-modal="batchModal">Cancel</button>
+        <button type="button" class="btn-primary-emerald" id="runBatchBtn">Generate Master Handbook</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: How It Works / Guide -->
+  <div class="modal-overlay hidden no-print" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="guideModalTitle">📖 How ReviseMap Works</h2>
+        <button type="button" class="icon-btn" data-close-modal="guideModal">✕</button>
+      </div>
+      <div class="modal-body guide-body">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div>
+            <strong>Connect Your Gemini API Key</strong>
+            <p>Click <em>API Key</em> in the header and paste your Gemini key once. It stays stored only in your browser.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div>
+            <strong>Paste Any YouTube Video Link</strong>
+            <p>Works with Banking lectures (Quant, Reasoning, English, RBI/GA, Computer) or any subject. Gemini watches &amp; structures the entire lecture in crisp, easy English.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div>
+            <strong>Visual Diagrams + Memory Hooks</strong>
+            <p>Every handbook includes a Master Flowchart, topic diagrams, bold exam terms, mnemonics, shortcuts, worked examples, and a quick-revision cheat sheet.</p>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">4</span>
+          <div>
+            <strong>Best Quality PDF Export</strong>
+            <p>Use <strong>🖨️ Vector A4 PDF</strong> (choose <em>Save as PDF</em>, enable <em>Background graphics</em>) for razor-sharp selectable text &amp; vector diagrams, or <strong>⬇️ Download PDF</strong> for instant 1-click file download.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary-emerald" data-close-modal="guideModal">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
